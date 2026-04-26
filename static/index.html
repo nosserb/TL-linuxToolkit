@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>LTD Texture Lab</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+
+        body { 
+            font-family: 'Varela Round', sans-serif; 
+            background: url('/static/img/background.jpg') no-repeat center center fixed; 
+            background-size: cover;
+            color: #333; 
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header { margin-bottom: 10px; }
+        .title-img { height: 70px; }
+
+        /* Conteneur principal style "bulle" */
+        .controls { 
+            background: rgba(255, 255, 255, 0.9); 
+            padding: 25px; 
+            /* Coins asymétriques pour l'effet peinture/main */
+            border-radius: 30px 15px 40px 20px; 
+            box-shadow: 0 10px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border: 4px solid #fff;
+        }
+
+        .row { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; flex-wrap: wrap; }
+
+        /* Style des inputs comme les boutons blancs du jeu */
+        input[type="text"], input[type="number"] { 
+            background: #fff; 
+            border: 3px solid #eee; 
+            color: #444; 
+            padding: 10px 15px; 
+            border-radius: 50px; /* Boutons très arrondis */
+            font-weight: bold;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus { border-color: #ff9d00; }
+
+        /* Le gros bouton Orange "OK" */
+        button { 
+            background: #ff7e00; 
+            color: white; 
+            border: none; 
+            padding: 12px 40px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 1.1em;
+            box-shadow: 0 5px 0 #cc6500;
+            transition: transform 0.1s, box-shadow 0.1s;
+            text-transform: uppercase;
+        }
+        .card:hover {
+            transform: scale(1.05); /* Grossit de 5% */
+            transition: transform 0.2s ease-in-out;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #cc6500;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+        /* Cartes style "étiquette" */
+        .card { 
+            background: #fff; 
+            padding: 15px; 
+            border-radius: 25px 25px 50px 25px; 
+            box-shadow: 0 8px 0 rgba(0,0,0,0.05);
+            text-align: center;
+            border: 3px solid #f9f9f9;
+        }
+
+        .img-box { 
+            background: #222; 
+            border-radius: 20px; 
+            margin-bottom: 10px; 
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            border: 5px solid #eee;
+        }
+        
+        img.preview-img { max-width: 100%; image-rendering: pixelated; }
+
+        .info { 
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        label { font-weight: bold; color: #555; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="/static/img/tilte.png" alt="LTD Logo" class="title-img">
+    </div>
+
+    <div class="controls">
+        <form method="GET">
+            <div class="row">
+                <label>Dossier :</label>
+                <input type="text" name="path" value="{{.Path}}" style="flex-grow: 1;">
+            </div>
+            <div class="row" style="justify-content: space-between;">
+                <button type="submit">Appliquer</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="grid">
+        {{range .Previews}}
+        <div class="card">
+            <div class="img-box">
+                <img src="/raw?file={{.SrcImage}}" class="preview-img">
+            </div>
+            <div style="font-weight: bold; color: #444;">{{.FileName}}</div>
+            <div class="info">{{.SizeInfo}}</div>
+        </div>
+        {{end}}
+    </div>
+
+</body>
+</html>
